@@ -1,0 +1,49 @@
+org: udeaprojects
+app: carcol
+service: carCol-crud-lambda
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+
+  environment:
+    DB_TABLE: carCol-db
+
+functions:
+  createCar:
+    handler: rest/handler.createCar
+    events:
+      - httpApi:
+          path: /api/v1/car
+          method: post
+
+  getCarById:
+    handler: rest/handler.getCarById
+    events:
+      - httpApi:
+          path: /api/v1/car/{id}
+          method: get
+  
+  getCars:
+    handler: rest/handler.getCars
+    events:
+      - httpApi:
+          path: /api/v1/car
+          method: get
+  
+  updateCar:
+    handler: rest/handler.updateCar
+    events:
+      - httpApi:
+          path: /api/v1/car
+          method: put
+  
+  deleteCar:
+    handler: rest/handler.deleteCar
+    events:
+      - httpApi:
+          path: /api/v1/car/{id}
+          method: delete
+
+plugins:
+  - serverless-offline
